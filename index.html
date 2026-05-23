@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ストーリーズ添削の共有方法 | RMC添削会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --sub: #5a5a5a;
+    --line: #e8e4dc;
+    --paper: #fafaf7;
+    --cream: #f5f1e8;
+    --navy: #1f2b4d;
+    --accent: #b8624a;
+    --mint: #5a8a7a;
+    --gold: #c5a572;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 56px 0 64px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 64px;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 24px; left: 50%;
+    transform: translateX(-50%);
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+  .hero .label {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+  }
+  .hero .sub {
+    font-size: 15px;
+    color: var(--sub);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .hero .meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 12px 24px;
+    background: var(--cream);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .hero .meta .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ===== Section ===== */
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 32px;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== Steps ===== */
+  .step {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 40px 32px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 720px) {
+    .step { grid-template-columns: 1fr 320px; gap: 48px; align-items: center; }
+  }
+
+  .step-content { order: 2; }
+  .step-visual { order: 1; }
+  @media (min-width: 720px) {
+    .step-content { order: 1; }
+    .step-visual { order: 2; }
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .step-num .num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .step-num .label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--sub);
+    text-transform: uppercase;
+  }
+  .step h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .step p {
+    font-size: 14.5px;
+    color: var(--sub);
+    line-height: 1.9;
+    margin-bottom: 12px;
+  }
+  .step .tip {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
+    font-size: 13px;
+    color: var(--ink);
+    border-radius: 0 4px 4px 0;
+  }
+  .step .tip strong { color: var(--navy); }
+
+  /* ===== UI Mock - 共通 ===== */
+  .mock {
+    background: #f0eee8;
+    border-radius: 24px;
+    padding: 16px 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .mock-screen {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 9 / 16;
+    max-height: 380px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .mock-bar {
+    height: 18px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .mock-bar span {
+    width: 36px; height: 4px;
+    background: #ccc;
+    border-radius: 2px;
+  }
+
+  /* ===== Step 1: Instagramアーカイブ画面 ===== */
+  .ig-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #eee;
+  }
+  .ig-back { font-size: 14px; color: #333; }
+  .ig-title { font-size: 12px; font-weight: 600; }
+  .ig-menu { font-size: 14px; color: #333; }
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    padding: 8px;
+    flex: 1;
+  }
+  .ig-card {
+    aspect-ratio: 9/16;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f4e6d4, #e8c9a8);
+  }
+  .ig-card:nth-child(2) { background: linear-gradient(135deg, #d4e4f4, #a8c5e8); }
+  .ig-card:nth-child(3) { background: linear-gradient(135deg, #f4d4e0, #e8a8c5); }
+  .ig-card:nth-child(4) { background: linear-gradient(135deg, #e0f0d4, #b5d8a8); }
+  .ig-card:nth-child(5) {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    box-shadow: 0 0 0 2px var(--accent);
+    transform: scale(1.05);
+    z-index: 2;
+  }
+  .ig-card:nth-child(6) { background: linear-gradient(135deg, #ede7f6, #d1c4e9); }
+  .ig-card .date {
+    position: absolute;
+    bottom: 4px; left: 4px;
+    font-size: 8px;
+    color: white;
+    background: rgba(0,0,0,0.4);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .ig-card.selected::after {
+    content: "✓";
+    position: absolute;
+    top: 4px; right: 4px;
+    width: 16px; height: 16px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+  }
+  .ig-action {
+    padding: 10px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    background: #fafafa;
+  }
+  .ig-action .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 4px;
+  }
+
+  /* ===== Step 2: Googleドライブ画面 ===== */
+  .gd-header {
+    padding: 12px 14px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gd-logo {
+    width: 20px; height: 20px;
+    background: linear-gradient(135deg, #4285f4, #34a853, #fbbc04, #ea4335);
+    border-radius: 4px;
+  }
+  .gd-title { font-size: 12px; font-weight: 600; color: #333; }
+  .gd-folder {
+    margin: 12px 14px;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 1px dashed #aaa;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .gd-folder .icon {
+    font-size: 24px;
+    color: #5f6368;
+    margin-bottom: 4px;
+  }
+  .gd-folder .name {
+    font-size: 11px;
+    color: #333;
+    font-weight: 500;
+  }
+  .gd-files {
+    padding: 8px 14px;
+    flex: 1;
+  }
+  .gd-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 4px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .gd-file:last-child { border-bottom: none; }
+  .gd-file .thumb {
+    width: 28px; height: 36px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .gd-file:nth-child(1) .thumb { background: linear-gradient(135deg, #f4e6d4, #e8c9a8); }
+  .gd-file:nth-child(2) .thumb { background: linear-gradient(135deg, #d4e4f4, #a8c5e8); }
+  .gd-file:nth-child(3) .thumb { background: linear-gradient(135deg, #f4d4e0, #e8a8c5); }
+  .gd-file:nth-child(4) .thumb { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+  .gd-file .info { flex: 1; min-width: 0; }
+  .gd-file .fname {
+    font-size: 10px;
+    color: #333;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gd-file .fsize {
+    font-size: 9px;
+    color: #999;
+  }
+
+  /* ===== Step 3: 共有設定画面 ===== */
+  .share-modal {
+    padding: 16px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .share-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+  }
+  .share-section {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .share-section.highlight {
+    border-color: var(--accent);
+    background: #fff8f5;
+    box-shadow: 0 0 0 2px rgba(184, 98, 74, 0.15);
+  }
+  .share-section .label {
+    font-size: 9px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .share-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #333;
+  }
+  .share-row .icon {
+    width: 20px; height: 20px;
+    background: #e8f0fe;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #1967d2;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .share-row.highlight .icon {
+    background: var(--accent);
+    color: white;
+  }
+  .share-link {
+    background: #f1f3f4;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 9px;
+    color: #5f6368;
+    word-break: break-all;
+    font-family: monospace;
+  }
+  .share-copy {
+    text-align: center;
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 4px;
+    margin-top: auto;
+  }
+
+  /* ===== Warning Box ===== */
+  .warning {
+    background: linear-gradient(135deg, #fff8f5, #ffeee5);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 48px 0;
+    position: relative;
+  }
+  .warning::before {
+    content: "!";
+    position: absolute;
+    top: -16px; left: 28px;
+    width: 32px; height: 32px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .warning h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .warning p {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+  .warning .key {
+    display: inline-block;
+    background: white;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin: 0 2px;
+    font-size: 13px;
+  }
+
+  /* ===== Permission Comparison ===== */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (min-width: 640px) {
+    .compare { grid-template-columns: 1fr 1fr; }
+  }
+  .compare-card {
+    background: white;
+    border-radius: 6px;
+    padding: 20px;
+    border: 1px solid var(--line);
+  }
+  .compare-card.bad { border-color: #d4796a; background: #fdf5f3; }
+  .compare-card.good { border-color: var(--mint); background: #f3f8f6; }
+  .compare-card .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .compare-card.bad .badge { background: #d4796a; color: white; }
+  .compare-card.good .badge { background: var(--mint); color: white; }
+  .compare-card h4 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .compare-card p {
+    font-size: 12.5px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+
+  /* ===== Other Menu ===== */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  @media (min-width: 640px) {
+    .menu-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .menu-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .menu-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  }
+  .menu-card .ico {
+    width: 48px; height: 48px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    border-radius: 50%;
+  }
+  .menu-card .ico svg { width: 24px; height: 24px; }
+  .menu-card h4 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .menu-card p {
+    font-size: 12.5px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center;
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+  }
+  .footer .time {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 28px;
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .footer .msg {
+    font-size: 14px;
+    color: var(--sub);
+  }
+  .footer .deco {
+    margin: 16px auto;
+    width: 60px; height: 1px;
+    background: var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="label">RMC Tensaku-kai</div>
+    <h1>ストーリーズ添削の<br>共有方法ガイド</h1>
+    <p class="sub">ストーリーズのデザインは、販売会期間以外でも地味に重要。<br>3ステップで簡単に共有できる方法をまとめました。</p>
+    <div class="meta">
+      <span class="dot"></span>
+      <span>本日 22:00 添削会スタート</span>
+    </div>
+  </header>
+
+  <!-- ===== STEPS ===== -->
+  <section>
+    <h2 class="section-title">3ステップで簡単共有</h2>
+
+    <!-- Step 1 -->
+    <div class="step">
+      <div class="step-content">
+        <div class="step-num">
+          <span class="num">01</span>
+          <span class="label">Instagram</span>
+        </div>
+        <h3>アーカイブから<br>ストーリーズを保存</h3>
+        <p>プロフィール画面の右上「≡」メニューから「アーカイブ」を開きます。添削してほしいストーリーズを選んで、「・・・」メニューから「写真を保存」をタップ。</p>
+        <div class="tip">
+          <strong>POINT</strong>　複数枚まとめて保存しておくとスムーズです。スマホのカメラロールに保存されます。
+        </div>
+      </div>
+      <div class="step-visual">
+        <div class="mock">
+          <div class="mock-bar"><span></span></div>
+          <div class="mock-screen">
+            <div class="ig-header">
+              <span class="ig-back">←</span>
+              <span class="ig-title">アーカイブ</span>
+              <span class="ig-menu">⋯</span>
+            </div>
+            <div class="ig-grid">
+              <div class="ig-card"><span class="date">5/20</span></div>
+              <div class="ig-card"><span class="date">5/21</span></div>
+              <div class="ig-card"><span class="date">5/21</span></div>
+              <div class="ig-card"><span class="date">5/22</span></div>
+              <div class="ig-card selected"><span class="date">5/22</span></div>
+              <div class="ig-card"><span class="date">5/23</span></div>
+            </div>
+            <div class="ig-action">
+              <span class="btn">写真を保存</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <div class="step-content">
+        <div class="step-num">
+          <span class="num">02</span>
+          <span class="label">Google Drive</span>
+        </div>
+        <h3>Googleドライブに<br>アップロード</h3>
+        <p>Googleドライブアプリを開いて、右下の「＋」ボタン →「アップロード」を選択。先ほど保存したストーリーズの画像をまとめて選んでアップロードします。</p>
+        <div class="tip">
+          <strong>POINT</strong>　専用フォルダ（例：「添削用」）を作っておくと、毎回使えて便利です。
+        </div>
+      </div>
+      <div class="step-visual">
+        <div class="mock">
+          <div class="mock-bar"><span></span></div>
+          <div class="mock-screen">
+            <div class="gd-header">
+              <div class="gd-logo"></div>
+              <span class="gd-title">マイドライブ</span>
+            </div>
+            <div class="gd-folder">
+              <div class="icon">📁</div>
+              <div class="name">添削用フォルダ</div>
+            </div>
+            <div class="gd-files">
+              <div class="gd-file">
+                <div class="thumb"></div>
+                <div class="info">
+                  <div class="fname">story_0522_01.jpg</div>
+                  <div class="fsize">2.4 MB</div>
+                </div>
+              </div>
+              <div class="gd-file">
+                <div class="thumb"></div>
+                <div class="info">
+                  <div class="fname">story_0522_02.jpg</div>
+                  <div class="fsize">1.9 MB</div>
+                </div>
+              </div>
+              <div class="gd-file">
+                <div class="thumb"></div>
+                <div class="info">
+                  <div class="fname">story_0523_01.jpg</div>
+                  <div class="fsize">2.1 MB</div>
+                </div>
+              </div>
+              <div class="gd-file">
+                <div class="thumb"></div>
+                <div class="info">
+                  <div class="fname">story_0523_02.jpg</div>
+                  <div class="fsize">2.3 MB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <div class="step-content">
+        <div class="step-num">
+          <span class="num">03</span>
+          <span class="label">Share Link</span>
+        </div>
+        <h3>権限を変更して<br>リンクを共有</h3>
+        <p>フォルダの「共有」ボタンをタップ →「リンクをコピー」の上にある<strong style="color:var(--accent);">アクセス権限を「制限付き」から「リンクを知っている全員」に変更</strong>します。ここがいちばん大事なポイントです。</p>
+        <div class="tip">
+          <strong>POINT</strong>　権限を変更しないと、私の方で画像が開けません。必ず確認してください。
+        </div>
+      </div>
+      <div class="step-visual">
+        <div class="mock">
+          <div class="mock-bar"><span></span></div>
+          <div class="mock-screen">
+            <div class="share-modal">
+              <div class="share-title">「添削用フォルダ」を共有</div>
+              <div class="share-section">
+                <div class="label">ユーザーやグループを追加</div>
+                <div class="share-row">
+                  <div class="icon">+</div>
+                  <span>メールアドレスを追加</span>
+                </div>
+              </div>
+              <div class="share-section highlight">
+                <div class="label">一般的なアクセス</div>
+                <div class="share-row highlight">
+                  <div class="icon">🔗</div>
+                  <span><strong>リンクを知っている全員</strong></span>
+                </div>
+                <div class="share-row" style="margin-top:6px; color:#666; font-size:10px;">
+                  <span style="margin-left:28px;">閲覧者 ▾</span>
+                </div>
+              </div>
+              <div class="share-link">drive.google.com/folders/1A2b...</div>
+              <div class="share-copy">🔗 リンクをコピー</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WARNING ===== -->
+  <div class="warning">
+    <h3>もっとも重要なポイント</h3>
+    <p>アクセス権限を必ず<span class="key">リンクを知っている全員</span>＋<span class="key">閲覧者</span>に設定してください。<br>「制限付き」のままだと、私の方で画像を確認できず添削できません。</p>
+  </div>
+
+  <!-- ===== Permission Comparison ===== -->
+  <section>
+    <h2 class="section-title">権限設定の比較</h2>
+    <div class="compare">
+      <div class="compare-card bad">
+        <span class="badge">NG</span>
+        <h4>制限付き</h4>
+        <p>追加されたユーザーのみがリンクから開けます。私のメールアドレスが追加されていないと開けません。</p>
+      </div>
+      <div class="compare-card good">
+        <span class="badge">OK</span>
+        <h4>リンクを知っている全員（閲覧者）</h4>
+        <p>リンクを共有された人なら誰でも閲覧できます。編集はできないので安全です。これを選んでください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Other Menu ===== -->
+  <section style="margin-top: 64px;">
+    <h2 class="section-title">こんな添削もお待ちしています</h2>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--navy);">
+            <rect x="6" y="3" width="12" height="18" rx="2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <circle cx="17" cy="6" r="0.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h4>ストーリーズ</h4>
+        <p>デザイン・構成・<br>誘導の流れなど</p>
+      </div>
+      <div class="menu-card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--navy);">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <polygon points="10,9 16,12 10,15" fill="currentColor"/>
+          </svg>
+        </div>
+        <h4>リール</h4>
+        <p>冒頭・構成・<br>テロップなど</p>
+      </div>
+      <div class="menu-card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--navy);">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
+          </svg>
+        </div>
+        <h4>アカウント全体</h4>
+        <p>プロフィール・<br>世界観・導線など</p>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:24px; font-size:13.5px; color:var(--sub);">
+      その他、Instagram運用まわりのお悩みも何でもどうぞ。
+    </p>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="time">22:00 START</div>
+    <div class="deco"></div>
+    <p class="msg">本日もよろしくお願いいたします。</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
